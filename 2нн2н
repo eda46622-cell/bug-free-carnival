@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>С Днём Рождения, Вика! 19 лет ✨</title>
+  <style>
+    @import url('https://googleapis.com');
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #e1dddd 0%, #85c8f7 100%);
+      font-family: 'Montserrat', sans-serif;
+      overflow: hidden;
+      padding: 20px;
+    }
+
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-radius: 28px;
+      padding: 40px 30px;
+      max-width: 460px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 45px rgba(232, 67, 147, 0.18);
+      position: relative;
+      z-index: 5;
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .age-badge {
+      display: inline-block;
+      background: linear-gradient(45deg, #ff758c 0%, #ff7eb3 100%);
+      color: white;
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: 1px;
+      padding: 6px 18px;
+      border-radius: 50px;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 12px rgba(255, 117, 140, 0.35);
+    }
+
+    .emoji-header {
+      font-size: 52px;
+      margin-bottom: 8px;
+      animation: bounce 2s infinite;
+    }
+
+    h1 {
+      font-family: 'Caveat', cursive;
+      font-size: 48px;
+      color: #018698;
+      margin-bottom: 15px;
+      line-height: 1.1;
+    }
+
+    p {
+      color: #4a4a4a;
+      font-size: 15.5px;
+      line-height: 1.6;
+      margin-bottom: 22px;
+    }
+
+    .wish-box {
+      background: #9aabe3;
+      border-left: 4px solid #006a9f;
+      padding: 16px;
+      border-radius: 14px;
+      margin-bottom: 25px;
+      font-style: italic;
+      font-size: 15px;
+      color: #2d3436;
+      min-height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.25s ease;
+    }
+
+    button {
+      background: linear-gradient(45deg, #1ab4f5 0%, #ff7eb3 100%);
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      font-size: 16px;
+      font-weight: 600;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(255, 117, 140, 0.4);
+      transition: all 0.2s ease;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 25px rgba(255, 117, 140, 0.6);
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="confetti"></canvas>
+
+  <div class="card">
+    <div class="emoji-header">🎂🥂</div>
+    <h1>С Днём Рождения, Вика!</h1>
+    <p>
+      19 лет — время самых смелых мечт, ярких открытий и крутых свершений! Сестрёнка, оставайся такой же невероятной, сияй и бери от жизни лучшее.
+    </p>
+
+    <div class="wish-box" id="wishBox">
+      Вика, нажми на кнопку ниже, чтобы узнать твоё предсказание на 19-й год жизни! 🎁
+    </div>
+
+    <button onclick="generateWish()">Открыть предсказание 🎉</button>
+  </div>
+
+  <script>
+    const wishes = [
+      "В 19 лет тебя ждёт спонтанное путешествие, которое запомнится на всю жизнь! ✈️🌍",
+      "Этот год принесёт тебе исполнение мечты, о которой ты даже боялась загадывать ✨",
+      "Тебя ждут крутые победы в учёбе, проектах и море вдохновения для новых идей! 🚀",
+      "Пусть каждый день 19-го года приносит приятные сюрпризы, цветы и поводы для улыбки 💐",
+      "Здоровья, гармонии, взаимной любви и бесконечного запаса энергии! 💖",
+      "Пусть рядом всегда будут самые верные друзья и люди, с которыми легко и весело 🥰"
+    ];
+
+    let lastIndex = -1;
+
+    function generateWish() {
+      const box = document.getElementById('wishBox');
+      let randomIndex;
+      do {
+        randomIndex = Math.floor(Math.random() * wishes.length);
+      } while (randomIndex === lastIndex);
+      
+      lastIndex = randomIndex;
+      box.style.opacity = 0;
+      setTimeout(() => {
+        box.textContent = wishes[randomIndex];
+        box.style.opacity = 1;
+      }, 200);
+
+      launchConfetti();
+    }
+
+    const canvas = document.getElementById('confetti');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    let particles = [];
+    const colors = ['#ff758c', '#ff7eb3', '#ffd166', '#06d6a0', '#118ab2', '#e84393'];
+
+    function launchConfetti() {
+      for (let i = 0; i < 65; i++) {
+        particles.push({
+          x: window.innerWidth / 2,
+          y: window.innerHeight / 2,
+          r: Math.random() * 6 + 4,
+          dx: (Math.random() - 0.5) * 15,
+          dy: (Math.random() - 0.7) * 15,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          tilt: Math.random() * 10
+        });
+      }
+    }
+
+    function updateConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach((p, index) => {
+        p.x += p.dx;
+        p.y += p.dy;
+        p.dy += 0.3;
+        p.tilt += 0.1;
+
+        ctx.beginPath();
+        ctx.fillStyle = p.color;
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (p.y > canvas.height) {
+          particles.splice(index, 1);
+        }
+      });
+      requestAnimationFrame(updateConfetti);
+    }
+
+    window.addEventListener('resize', () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    });
+
+    launchConfetti();
+    updateConfetti();
+  </script>
+
+</body>
+</html>
